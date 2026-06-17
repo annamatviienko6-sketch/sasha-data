@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Запрошення для Саші</title>
+<style>
+*{box-sizing:border-box} body{margin:0;min-height:100vh;font-family:Arial,sans-serif;background:radial-gradient(circle at 20% 10%,#ffe1ec,#fff8fb 38%,#f8d5e5);display:flex;align-items:center;justify-content:center;color:#5b3b4a;overflow:hidden}.heart{position:fixed;font-size:42px;opacity:.25;animation:float 6s infinite ease-in-out}.h1{left:8%;top:15%}.h2{right:10%;top:17%;animation-delay:1s}.h3{left:16%;bottom:13%;animation-delay:2s}.h4{right:13%;bottom:15%;animation-delay:3s}@keyframes float{50%{transform:translateY(-26px)}}.wrap{width:min(94vw,500px);text-align:center}.tabs{display:flex;justify-content:center;gap:8px;margin-bottom:16px}.tab{width:12px;height:12px;border-radius:50%;background:#efbdd0}.tab.active{background:#d94f83}.card{min-height:470px;background:rgba(255,255,255,.80);backdrop-filter:blur(12px);border-radius:34px;padding:32px 28px;box-shadow:0 24px 70px rgba(184,76,118,.22);border:1px solid rgba(255,255,255,.75)}.page{display:none}.page.active{display:block;animation:show .2s ease}@keyframes show{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.pic{font-size:82px;margin:0 0 20px}h1,h2{font-size:23px;margin:0 0 14px;color:#7a435c}p{margin:8px 0 22px;line-height:1.45;color:#7d6571}.buttons{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:24px}button{border:0;border-radius:999px;padding:15px 28px;font-size:16px;cursor:pointer;background:linear-gradient(135deg,#f271a2,#d94f83);color:#fff;box-shadow:0 10px 22px rgba(217,79,131,.28)}button.secondary{background:#fff;color:#d94f83;border:1px solid #f0aac5}label{display:block;text-align:left;margin:12px 0 6px 8px;color:#7d6571;font-size:14px}input{width:100%;border:1px solid #efbdd0;border-radius:14px;padding:13px 14px;font-size:16px;background:rgba(255,255,255,.86);color:#5b3b4a}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.food{border:1px solid #efbdd0;border-radius:18px;padding:16px 8px;background:rgba(255,255,255,.72);cursor:pointer}.food span{display:block;font-size:35px;margin-bottom:7px}.food.selected{outline:3px solid #e75b91;background:#fff3f8}.footer{position:fixed;bottom:25px;font-weight:700;color:rgba(196,75,122,.28);letter-spacing:1px}.small{font-size:13px;color:#9b7a89;margin-top:14px}.result{font-size:18px;color:#6e4859}.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="heart h1">💗</div><div class="heart h2">💕</div><div class="heart h3">💖</div><div class="heart h4">💘</div>
+<div class="wrap">
+  <div class="tabs"><span class="tab active"></span><span class="tab"></span><span class="tab"></span><span class="tab"></span><span class="tab"></span></div>
+  <main class="card">
+    <section class="page active" id="page1">
+      <div class="pic">🐱🌹🐱</div>
+      <h1>Саша, підеш зі мною на побачення?</h1>
+      <p>Відповідь тільки “так” або “ні”. Але правильна відповідь очевидна.</p>
+      <div class="buttons"><button onclick="showPage(2)">Так</button><button class="secondary" onclick="showPage('no')">Ні</button></div>
+    </section>
+    <section class="page" id="pageNo">
+      <div class="pic">😭💔</div>
+      <h2>Дівчинка плаче...</h2>
+      <p>Це був неправильний вибір. Можна виправити ситуацію.</p>
+      <button onclick="showPage(2)">Добре, я передумав</button>
+    </section>
+    <section class="page" id="page2">
+      <div class="pic">🥹💞</div>
+      <h2>Почекай, ти дійсно сказав “так”?</h2>
+      <p>Я була готова почути “ні”, але цей варіант мені подобається більше.</p>
+      <button onclick="showPage(3)">Так, так, так</button>
+    </section>
+    <section class="page" id="page3">
+      <div class="pic">🗓️💗</div>
+      <h2>І так... Коли ти вільний?</h2>
+      <label for="date">Дата</label><input id="date" type="date" />
+      <label for="time">Час</label><input id="time" type="time" />
+      <div class="buttons"><button onclick="saveDate()">Вибрати їжу</button></div>
+      <div class="small">Після вибору дати й часу відкриється наступна сторінка.</div>
+    </section>
+    <section class="page" id="page4">
+      <div class="pic">🍽️</div>
+      <h2>Що ти хочеш?</h2>
+      <p>Вибери, що тобі буде в кайф.</p>
+      <div class="grid">
+        <div class="food" onclick="pickFood(this,'піцу')"><span>🍕</span>Піца</div>
+        <div class="food" onclick="pickFood(this,'суші')"><span>🍣</span>Суші</div>
+        <div class="food" onclick="pickFood(this,'бургер')"><span>🍔</span>Бургер</div>
+        <div class="food" onclick="pickFood(this,'пасту')"><span>🍝</span>Паста</div>
+        <div class="food" onclick="pickFood(this,'рамен')"><span>🍜</span>Рамен</div>
+        <div class="food" onclick="pickFood(this,'десерт')"><span>🍰</span>Десерт</div>
+      </div>
+    </section>
+    <section class="page" id="page5">
+      <div class="pic" id="finalEmoji">💌</div>
+      <h2>Рада, що ти не відмовився.</h2>
+      <p class="result" id="resultText"></p>
+      <button class="secondary" onclick="showPage(1)">Почати заново</button>
+    </section>
+  </main>
+</div>
+<div class="footer">ТІЛЬКИ ТЕПЛО</div>
+<script>
+let selectedDate='', selectedTime='';
+function showPage(num){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  let id = num === 'no' ? 'pageNo' : 'page' + num;
+  document.getElementById(id).classList.add('active');
+  const idx = num === 'no' ? 0 : Number(num)-1;
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active', i===idx));
+}
+function saveDate(){
+  selectedDate=document.getElementById('date').value; selectedTime=document.getElementById('time').value;
+  if(!selectedDate || !selectedTime){alert('Спочатку вибери дату і час');return;}
+  showPage(4);
+}
+function pickFood(el, food){
+  document.querySelectorAll('.food').forEach(f=>f.classList.remove('selected')); el.classList.add('selected');
+  const formattedDate=selectedDate.split('-').reverse().join('.');
+  document.getElementById('finalEmoji').textContent=el.querySelector('span').textContent;
+  document.getElementById('resultText').textContent=`Будь готовий ${formattedDate} о ${selectedTime}. План: побачення і ${food}.`;
+  setTimeout(()=>showPage(5),300);
+}
+</script>
+</body>
+</html>
