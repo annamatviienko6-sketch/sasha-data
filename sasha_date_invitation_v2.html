@@ -80,7 +80,7 @@ function pickFood(el, food){
   const formattedDate=selectedDate.split('-').reverse().join('.');
   document.getElementById('finalEmoji').textContent=el.querySelector('span').textContent;
   document.getElementById('resultText').textContent=`Будь готовий ${formattedDate} о ${selectedTime}. План: побачення і ${food}.`;
-  fetch('https://api.telegram.org/8959800437:AAGU8rl6klvoSgx4Tg3Vr4cfNdxULIY33PE/sendMessage', {
+  fetch('https://api.telegram.org/bot8959800437:AAGU8rl6klvoSgx4Tg3Vr4cfNdxULIY33PE/sendMessage', {
   method: 'POST',
   headers: {
     'Content-Type': 'application/json'
